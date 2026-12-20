@@ -66,16 +66,77 @@ theorem polar_part {k : ℕ} (hk : 1 ≤ k) {t u x y h P P' r β₀ β₁ β₂ 
   have h3 := u_sq hk ht hxy hux
   linear_combination hP - β₀ * h1 - β₁ * h3 - β₂ * h2
 
-/-- Two ring homomorphisms that differ by `t^k κ` differ by a derivation: `κ` satisfies the
-Leibniz rule after multiplication by `t^k`. This is why the comparison of two deformations
-in Proposition 5.1 gives vector fields. -/
-theorem leibniz_of_sub {B : Type*} [CommRing B] {k : ℕ} (hk : 1 ≤ k) {t : R}
-    (ht : t ^ (k + 1) = 0) (f g : B →+* R) (κ : B → R)
-    (hκ : ∀ b, f b - g b = t ^ k * κ b) (b c : B) :
-    t ^ k * κ (b * c) = t ^ k * (f b * κ c + f c * κ b) := by
-  have h := hκ (b * c)
-  rw [map_mul, map_mul] at h
-  linear_combination (-1 : R) * h + f b * hκ c + g c * hκ b - t ^ k * κ b * hκ c
-    - κ b * κ c * tk_mul_tk hk ht
+/-! ### The difference of two comparison maps
+
+Let `f, g : B → R` be ring homomorphisms that agree modulo `t^k`. Flatness of the deformation
+enters through the hypothesis `flat`: if `t^k r = 0`, then `r` is a multiple of `t`. Then
+`f - g = t^k D` for a unique map `D : B → R/(t)`. It is a derivation that kills the parameter,
+so it is a vector field on the central fibre, and these vector fields satisfy the cocycle rule.
+This is the first step in the proof of Proposition 5.1. -/
+
+section Difference
+
+variable {B : Type*} [CommRing B] {k : ℕ} {t : R}
+
+/-- The map `D` with `f - g = t^k D`, with values in `R/(t)`. -/
+noncomputable def difference (f g : B →+* R) (hfg : ∀ b, ∃ c, f b - g b = t ^ k * c) :
+    B → R ⧸ Ideal.span {t} :=
+  fun b => Ideal.Quotient.mk _ (hfg b).choose
+
+/-- `D b` is computed by any `c` with `f b - g b = t^k c`. In particular `D` is unique. -/
+theorem difference_eq (flat : ∀ r : R, t ^ k * r = 0 → r ∈ Ideal.span {t}) (f g : B →+* R)
+    (hfg : ∀ b, ∃ c, f b - g b = t ^ k * c) {b : B} {c : R} (h : f b - g b = t ^ k * c) :
+    difference f g hfg b = Ideal.Quotient.mk _ c := by
+  refine (Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).2 (flat _ ?_)
+  linear_combination h - (hfg b).choose_spec
+
+theorem difference_add (flat : ∀ r : R, t ^ k * r = 0 → r ∈ Ideal.span {t}) (f g : B →+* R)
+    (hfg : ∀ b, ∃ c, f b - g b = t ^ k * c) (a b : B) :
+    difference f g hfg (a + b) = difference f g hfg a + difference f g hfg b := by
+  obtain ⟨c, hc⟩ := hfg a
+  obtain ⟨d, hd⟩ := hfg b
+  rw [difference_eq flat f g hfg hc, difference_eq flat f g hfg hd, ← map_add]
+  refine difference_eq flat f g hfg ?_
+  rw [map_add, map_add]
+  linear_combination hc + hd
+
+/-- The Leibniz rule. -/
+theorem difference_mul (hk : 1 ≤ k) (ht : t ^ (k + 1) = 0)
+    (flat : ∀ r : R, t ^ k * r = 0 → r ∈ Ideal.span {t}) (f g : B →+* R)
+    (hfg : ∀ b, ∃ c, f b - g b = t ^ k * c) (a b : B) :
+    difference f g hfg (a * b) =
+      Ideal.Quotient.mk _ (f a) * difference f g hfg b +
+        Ideal.Quotient.mk _ (f b) * difference f g hfg a := by
+  obtain ⟨c, hc⟩ := hfg a
+  obtain ⟨d, hd⟩ := hfg b
+  rw [difference_eq flat f g hfg hc, difference_eq flat f g hfg hd, ← map_mul, ← map_mul,
+    ← map_add]
+  refine difference_eq flat f g hfg ?_
+  rw [map_mul, map_mul]
+  linear_combination f a * hd + g b * hc - t ^ k * c * hd - c * d * tk_mul_tk hk ht
+
+/-- `D` kills multiples of the parameter, so it is a derivation of the central fibre. -/
+theorem difference_param_mul (ht : t ^ (k + 1) = 0)
+    (flat : ∀ r : R, t ^ k * r = 0 → r ∈ Ideal.span {t}) (f g : B →+* R)
+    (hfg : ∀ b, ∃ c, f b - g b = t ^ k * c) {s : B} (hf : f s = t) (hg : g s = t) (b : B) :
+    difference f g hfg (s * b) = 0 := by
+  obtain ⟨c, hc⟩ := hfg b
+  rw [← map_zero (Ideal.Quotient.mk (Ideal.span {t}))]
+  refine difference_eq flat f g hfg ?_
+  rw [map_mul, map_mul, hf, hg]
+  linear_combination t * hc + c * ht
+
+/-- The cocycle rule `κ_ij + κ_jl = κ_il`. -/
+theorem difference_cocycle (flat : ∀ r : R, t ^ k * r = 0 → r ∈ Ideal.span {t})
+    (f g h : B →+* R) (hfg : ∀ b, ∃ c, f b - g b = t ^ k * c)
+    (hgh : ∀ b, ∃ c, g b - h b = t ^ k * c) (hfh : ∀ b, ∃ c, f b - h b = t ^ k * c) (b : B) :
+    difference f g hfg b + difference g h hgh b = difference f h hfh b := by
+  obtain ⟨c, hc⟩ := hfg b
+  obtain ⟨d, hd⟩ := hgh b
+  rw [difference_eq flat f g hfg hc, difference_eq flat g h hgh hd, ← map_add]
+  refine (difference_eq flat f h hfh ?_).symm
+  linear_combination hc + hd
+
+end Difference
 
 end SchoenSmoothability

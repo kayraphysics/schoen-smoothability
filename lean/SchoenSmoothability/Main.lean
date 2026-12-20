@@ -6,8 +6,8 @@ import SchoenSmoothability.Local
 
 **Read this first.** Mathlib does not contain the deformation theory of complex spaces,
 Serre duality on curves, or the residue sequence of a divisor on a surface. The facts of
-that kind which the paper uses are *hypotheses* here. They are the fields of the two
-structures `SurfaceInputs` and `DeformationInputs`. Lean checks that the conclusions follow
+that kind which the paper uses are *hypotheses* here. They are the fields of the
+structures `SurfaceInputs`, `CechInputs`, `DeformationInputs` and `CubicInputs`. Lean checks that the conclusions follow
 from them. Lean does not check the fields themselves, and it does not check that the surface
 `V = Y ∪ (C × C)` satisfies them. That is done in the paper.
 
@@ -78,10 +78,27 @@ theorem SurfaceInputs.forms_lift (I : SurfaceInputs 𝒞 𝒮)
 
 end Surface
 
+/-- Inputs about Čech cohomology on `S`: cocycles for a fixed cover, their classes, and the
+compatibility of classes with the map `T_S(Δ) → T_S(Δ)|_Δ`. -/
+structure CechInputs {𝒞 : Type u} [Category.{v} 𝒞] [Abelian 𝒞] [Linear ℂ 𝒞]
+    [HasExt.{w} 𝒞] {𝒮 : Type u'} [Category.{v'} 𝒮] [Abelian 𝒮] [Linear ℂ 𝒮] [HasExt.{w'} 𝒮]
+    (I : SurfaceInputs 𝒞 𝒮) where
+  /-- cocycles with values in `T_S(Δ)` -/
+  Z : Type
+  /-- cocycles with values in `T_S(Δ)|_Δ` -/
+  ZΔ : Type
+  /-- restriction to `Δ`, that is, the polar part -/
+  res : Z → ZΔ
+  /-- the class in `H¹(S, T_S(Δ))` -/
+  cl : Z → Ext I.OS I.P.X₂ 1
+  /-- the class in `H¹(Δ, T_S(Δ)|_Δ)` -/
+  clΔ : ZΔ → Ext I.OS I.P.X₃ 1
+  cl_res : ∀ c, clΔ (res c) = (cl c).comp (Ext.mk₀ I.P.g) (add_zero 1)
+
 /-- Inputs about the deformations of `V` over `D_k = Spec ℂ[t]/(t^(k+1))`. -/
 structure DeformationInputs {𝒞 : Type u} [Category.{v} 𝒞] [Abelian 𝒞] [Linear ℂ 𝒞]
     [HasExt.{w} 𝒞] {𝒮 : Type u'} [Category.{v'} 𝒮] [Abelian 𝒮] [Linear ℂ 𝒮] [HasExt.{w'} 𝒮]
-    (I : SurfaceInputs 𝒞 𝒮) where
+    {I : SurfaceInputs 𝒞 𝒮} (H : CechInputs I) where
   /-- flat deformations of `V` over `D_k` -/
   Def : ℕ → Type
   /-- restriction from `D_{k+1}` to `D_k` -/
@@ -95,20 +112,62 @@ structure DeformationInputs {𝒞 : Type u} [Category.{v} 𝒞] [Abelian 𝒞] [
   /-- Proposition 3.1 (iii) -/
   trivial_of_tau : ∀ {k} (v : Def (k + 1)), LocallyTrivial (restrict v) → tau v = 0 →
     LocallyTrivial v
-  /-- Proposition 5.1: if `τ(𝒱) ≠ 0`, then the polar class lifts to `H¹(S, T_S(Δ))` -/
-  lift_of_tau : ∀ {k} (v : Def (k + 1)), LocallyTrivial (restrict v) → tau v ≠ 0 →
-    ∃ y : Ext I.OS I.P.X₂ 1, y.comp (Ext.mk₀ I.P.g) (add_zero 1) = I.polar
+  /-- the cocycle (5.1), `- h_i β_ij ∂_{z_j} ⊗ 1/x_i` -/
+  pole : ∀ {k}, Def (k + 1) → H.ZΔ
+  /-- Proposition 5.1, first part: comparison with a deformation of `S` gives a cocycle of
+  vector fields with at most a simple pole along `Δ`, and its polar part is the cocycle (5.1).
+  The algebra behind this is proved in `Local.lean`; the existence of the comparison
+  deformation and of the charts (Lemmas 4.1, 4.2 and Proposition 3.1 (i)) is assumed. -/
+  kappa : ∀ {k} (v : Def (k + 1)), LocallyTrivial (restrict v) → tau v ≠ 0 →
+    ∃ κ : H.Z, H.res κ = pole v
+  /-- Proposition 5.1, second part: comparison with the extension class. The cocycle (5.1)
+  represents `- τ(𝒱) · ι(e)`. -/
+  cl_pole : ∀ {k} (v : Def (k + 1)), LocallyTrivial (restrict v) → tau v ≠ 0 →
+    H.clΔ (pole v) = -(tau v • I.polar)
+
+/-- Inputs for the splitting in genus at least `3`: Serre duality between `H¹(C, K⁻²)` and
+`H⁰(C, K³)`, and Lemma 6.3. -/
+structure CubicInputs {𝒞 : Type u} [Category.{v} 𝒞] [Abelian 𝒞] [Linear ℂ 𝒞]
+    [HasExt.{w} 𝒞] {𝒮 : Type u'} [Category.{v'} 𝒮] [Abelian 𝒮] [Linear ℂ 𝒮] [HasExt.{w'} 𝒮]
+    (I : SurfaceInputs 𝒞 𝒮) where
+  /-- `H⁰(C, K³)` -/
+  Cub : Type
+  [grp : AddCommGroup Cub]
+  /-- the product `H⁰(C, K²) × H⁰(C, K) → H⁰(C, K³)` -/
+  prod : I.Quad → (I.E.X₁ ⟶ I.OC) → Cub
+  /-- the pairing `(a, H) ↦ tr (a · H)` on `H¹(C, K⁻²) × H⁰(C, K³)` -/
+  pair₃ : Ext I.E.X₃ I.E.X₁ 1 → Cub →+ ℂ
+  /-- the two pairings are compatible: `tr (a · (F G)) = tr ((a · G) · F)` -/
+  pair_prod : ∀ a F G, pair₃ a (prod F G) = I.pair (a.comp (Ext.mk₀ G) (add_zero 1)) F
+  /-- `tr (0 · F) = 0` -/
+  pair_zero : ∀ F, I.pair 0 F = 0
+  /-- Serre duality: the pairing detects non-zero classes -/
+  serre₃ : ∀ a : Ext I.E.X₃ I.E.X₁ 1, a ≠ 0 → ∃ c, pair₃ a c ≠ 0
+  /-- Lemma 6.3, which needs `g ≥ 3`: products span `H⁰(C, K³)` -/
+  span : AddSubgroup.closure {c | ∃ F G, prod F G = c} = ⊤
+
+attribute [instance] CubicInputs.grp
 
 section Conclusion
 
 variable {𝒞 : Type u} [Category.{v} 𝒞] [Abelian 𝒞] [Linear ℂ 𝒞] [HasExt.{w} 𝒞]
   {𝒮 : Type u'} [Category.{v'} 𝒮] [Abelian 𝒮] [Linear ℂ 𝒮] [HasExt.{w'} 𝒮]
-  {I : SurfaceInputs 𝒞 𝒮}
+  {I : SurfaceInputs 𝒞 𝒮} {H : CechInputs I}
+
+/-- **Proposition 5.1**, derived from its two parts: if `τ(𝒱) ≠ 0`, then the polar class lifts
+to `H¹(S, T_S(Δ))`. -/
+theorem DeformationInputs.lift_of_tau (J : DeformationInputs H) {k : ℕ} (v : J.Def (k + 1))
+    (hv : J.LocallyTrivial (J.restrict v)) (ht : J.tau v ≠ 0) :
+    ∃ y : Ext I.OS I.P.X₂ 1, y.comp (Ext.mk₀ I.P.g) (add_zero 1) = I.polar := by
+  obtain ⟨κ, hκ⟩ := J.kappa v hv ht
+  refine ⟨(-(J.tau v)⁻¹) • H.cl κ, ?_⟩
+  rw [Ext.smul_comp, ← H.cl_res, hκ, J.cl_pole v hv ht, neg_smul, smul_neg, neg_neg, smul_smul,
+    inv_mul_cancel₀ ht, one_smul]
 
 /-- **Theorem 1.2 (ii), conditional on the listed inputs.** If `V` has a deformation over
 some `D_k` that is not locally trivial, then every holomorphic 1-form on `C` lifts to a
 section of `Ω¹_Y|_C`. -/
-theorem DeformationInputs.forms_lift_of_not_locally_trivial (J : DeformationInputs I) :
+theorem DeformationInputs.forms_lift_of_not_locally_trivial (J : DeformationInputs H) :
     ∀ {k : ℕ} (v : J.Def k), ¬ J.LocallyTrivial v →
       ∀ G : I.E.X₁ ⟶ I.OC, ∃ G' : I.E.X₂ ⟶ I.OC, I.E.f ≫ G' = G
   | 0, v, h => absurd (J.zero v) h
@@ -122,7 +181,7 @@ theorem DeformationInputs.forms_lift_of_not_locally_trivial (J : DeformationInpu
 the normal sequence is trivial of rank two (the tangent bundle of an abelian surface), that
 `H⁰(C, O_C) = ℂ`, and that `h⁰(C, K) ≥ 3`. Then every deformation of `V` over every `D_k` is
 locally trivial. -/
-theorem DeformationInputs.locally_trivial_of_abelian (J : DeformationInputs I)
+theorem DeformationInputs.locally_trivial_of_abelian (J : DeformationInputs H)
     (triv : I.E.X₂ ≅ I.OC ⊞ I.OC) (end_OC : Module.finrank ℂ (I.OC ⟶ I.OC) = 1)
     (hg : 3 ≤ Module.finrank ℂ (I.E.X₁ ⟶ I.OC)) {k : ℕ} (v : J.Def k) :
     J.LocallyTrivial v := by
@@ -130,6 +189,40 @@ theorem DeformationInputs.locally_trivial_of_abelian (J : DeformationInputs I)
   obtain ⟨G, hG⟩ := exists_comp_ne_zero (K := ℂ) I.hE triv end_OC hg
   obtain ⟨G', hG'⟩ := J.forms_lift_of_not_locally_trivial v h G
   exact hG (comp_eq_zero_of_extends I.hE G G' hG')
+
+/-- **Theorem 1.2 (iii), conditional on the listed inputs.** If `V` has a deformation over some
+`D_k` that is not locally trivial, then the normal sequence of `C` in `Y` splits. -/
+theorem DeformationInputs.splits_of_not_locally_trivial (J : DeformationInputs H)
+    (Q : CubicInputs I) {k : ℕ} (v : J.Def k) (h : ¬ J.LocallyTrivial v) :
+    ∃ r : I.E.X₂ ⟶ I.E.X₁, I.E.f ≫ r = 𝟙 I.E.X₁ := by
+  apply exists_retraction I.hE
+  by_contra he
+  obtain ⟨c, hc⟩ := Q.serre₃ _ he
+  apply hc
+  have hle : AddSubgroup.closure {c | ∃ F G, Q.prod F G = c} ≤ (Q.pair₃ I.hE.extClass).ker := by
+    rw [AddSubgroup.closure_le]
+    rintro _ ⟨F, G, rfl⟩
+    obtain ⟨G', hG'⟩ := J.forms_lift_of_not_locally_trivial v h G
+    change Q.pair₃ I.hE.extClass (Q.prod F G) = 0
+    rw [Q.pair_prod, comp_eq_zero_of_extends I.hE G G' hG', Q.pair_zero]
+  exact hle (Q.span ▸ AddSubgroup.mem_top c)
+
+/-- **Corollary 1.3, conditional on the listed inputs.** Here `T` is the sequence
+`0 → Ω¹_Y(-C) → Ω¹_Y → Ω¹_Y|_C → 0` on `Y`. If `H⁰(Y, Ω¹_Y) = 0` (as for a K3 surface),
+`H¹(Y, Ω¹_Y(-C)) = 0` (Serre vanishing for `C ∈ |mH|`, `m` large) and `H⁰(C, K) ≠ 0`, then
+every deformation of `V` over every `D_k` is locally trivial. -/
+theorem DeformationInputs.locally_trivial_of_K3 (J : DeformationInputs H)
+    {𝒴 : Type*} [Category 𝒴] [Abelian 𝒴] [HasExt 𝒴] {T : ShortComplex 𝒴} (hT : T.ShortExact)
+    (OY : 𝒴) (h0 : ∀ a : OY ⟶ T.X₂, a = 0) (h1 : ∀ a : Ext OY T.X₁ 1, a = 0)
+    (sections : (I.E.X₂ ⟶ I.OC) ≃+ (OY ⟶ T.X₃)) (hg : ∃ G : I.E.X₁ ⟶ I.OC, G ≠ 0)
+    {k : ℕ} (v : J.Def k) : J.LocallyTrivial v := by
+  by_contra h
+  obtain ⟨G, hG⟩ := hg
+  obtain ⟨G', rfl⟩ := J.forms_lift_of_not_locally_trivial v h G
+  apply hG
+  have : G' = 0 := sections.injective (by
+    rw [hom_eq_zero_of_ext hT h0 h1 (sections G'), map_zero])
+  rw [this, Limits.comp_zero]
 
 end Conclusion
 

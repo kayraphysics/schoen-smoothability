@@ -30,7 +30,7 @@
 \date{December 2026}
 
 \begin{abstract}
-Let $A$ be a complex abelian surface, $C\subset A$ a smooth curve of genus $g\ge 2$, and $V$ the normal crossing surface obtained by gluing $A$ and $C\times C$ along $C\subset A$ and the diagonal of $C\times C$. For $g=2$ this is the surface that Schoen smoothed to construct his family of surfaces of general type. Ciliberto, Mendes Lopes and Roulleau asked whether $V$ is smoothable for $g\ge 3$, especially for $g=3$. I prove that it is not. In fact I prove more: for $g\ge 3$ every flat deformation of $V$ over a disc is locally trivial, so the double curve survives in all nearby fibres, whether or not the total space is smooth. The obstruction comes from the extension class of $0\to T_C\to T_A|_C\to K_C\to 0$, and it does not vanish because a curve of genus $g\ge 3$ carries holomorphic $1$-forms that do not come from $A$. The argument works for any smooth surface $Y$ in place of $A$, as long as $K_Y\cdot C\ge 0$. It shows that $Y\cup_C(C\times C)$ can be smoothed only if $K_Y|_C$ is trivial and every holomorphic $1$-form on $C$ lifts to $\Omega^1_Y|_C$. For $g\ge 3$ this forces the normal bundle sequence of $C$ in $Y$ to split. As a further application I obtain non-smoothable examples on every projective K3 surface.
+Let $A$ be a complex abelian surface, $C\subset A$ a smooth curve of genus $g\ge 2$, and $V$ the normal crossing surface obtained by gluing $A$ and $C\times C$ along $C\subset A$ and the diagonal of $C\times C$. For $g=2$ this is the surface that Schoen smoothed to construct his family of surfaces of general type. Ciliberto, Mendes Lopes and Roulleau asked whether $V$ is smoothable for $g\ge 3$, especially for $g=3$. I prove that it is not. In fact I prove more: for $g\ge 3$ every flat deformation of $V$ over a disc is locally trivial, so the double curve survives in all nearby fibres, whether or not the total space is smooth. The obstruction comes from the extension class of $0\to T_C\to T_A|_C\to K_C\to 0$, and it does not vanish because a curve of genus $g\ge 3$ carries holomorphic $1$-forms that do not come from $A$. The argument works for any smooth surface $Y$ in place of $A$, as long as $K_Y\cdot C\ge 0$. It shows that $Y\cup_C(C\times C)$ can be smoothed only if $K_Y|_C$ is trivial and every holomorphic $1$-form on $C$ lifts to $\Omega^1_Y|_C$. For $g\ge 3$ this forces the normal bundle sequence of $C$ in $Y$ to split. For $g=3$ I give an explicit example, coming from the Fermat quartic, in which the obstruction can be checked by hand. As a further application I obtain non-smoothable examples on every projective K3 surface.
 \end{abstract}
 
 \maketitle
@@ -69,7 +69,7 @@ Theorem \ref{thm:main} follows from (ii), because $\Omega^1_A|_C$ is trivial of 
 Let $Y$ be a projective K3 surface and $H$ an ample line bundle on $Y$. For all sufficiently large $m$ and every smooth curve $C\in|mH|$, the surface $Y\cup_C(C\times C)$ is not the central fibre of a flat family over a disc with smooth general fibre.
 \end{corollary}
 
-The idea is simple. I explain it for $V=A\cup_C(C\times C)$. Suppose a deformation of $V$ begins to smooth the double curve at order $t^k$, so that near $C$ it looks like $ux=t^k$. Away from $\Delta$ we have $u=t^k/x$ on the component $S$. So the way $A$ is glued to $S$ along $C$ leaves a trace on $S$: a first-order deformation of $S\setminus\Delta$ with a simple pole along $\Delta$. Its polar part is the extension class of $0\to T_C\to T_A|_C\to N_{C/A}\to 0$. A polar part that comes from a global object on $S$ has to satisfy a condition in $H^2(S,T_S)$. I show that for $g\ge 3$ this condition fails. The order $k$ plays no role, because $C\times C$ has unobstructed deformations.
+The idea is simple. I explain it for $V=A\cup_C(C\times C)$. Suppose a deformation of $V$ begins to smooth the double curve at order $t^k$, so that near $C$ it looks like $ux=t^k$. Away from $\Delta$ we have $u=t^k/x$ on the component $S$. So the way $A$ is glued to $S$ along $C$ leaves a trace on $S$: a first-order deformation of $S\setminus\Delta$ with a simple pole along $\Delta$. Its polar part is the extension class of $0\to T_C\to T_A|_C\to N_{C/A}\to 0$. A polar part that comes from a global object on $S$ has to satisfy a condition in $H^2(S,T_S)$. I show that for $g\ge 3$ this condition fails. The order $k$ plays no role, because $C\times C$ has unobstructed deformations. Section \ref{sec:example} contains an explicit example with $g=3$, where the whole obstruction reduces to the fact that $x^3$ is not in the ideal $(y,z)$.
 
 \section{Notation}\label{sec:notation}
 
@@ -262,6 +262,42 @@ So a family over a disc with central fibre $V_Y$ and smooth general fibre restri
 $$H^0(Y,\Omega^1_Y)\to H^0(C,\Omega^1_Y|_C)\to H^1(Y,\Omega^1_Y(-mH))=0$$
 and $H^0(Y,\Omega^1_Y)=0$ give $H^0(C,\Omega^1_Y|_C)=0$. But $H^0(C,K)\neq 0$, so condition (ii) of Theorem \ref{thm:general} fails. \qed
 
+\section{An explicit example in genus 3}\label{sec:example}
+
+For $g=3$ the obstruction can be computed by hand. Let $C\subset\mathbb{P}^2$ be a smooth quartic with an equation
+\begin{equation}\label{eq:quartic}
+f=x^4+x^2\,q(y,z)+r(y,z)=0 ,
+\end{equation}
+for example the Fermat quartic $x^4+y^4+z^4=0$. Let $\sigma(x:y:z)=(-x:y:z)$. The point $(1:0:0)$ is not on $C$, so $\sigma$ has exactly four fixed points on $C$, the points with $x=0$. By the Hurwitz formula $E=C/\sigma$ is an elliptic curve. Let $\pi:C\to E$ be the quotient map and put
+$$A=J(C)/\pi^*J(E).$$
+This is an abelian surface. Fix $p_0\in C$ and let $j:C\to A$ be the map that sends $p$ to the class of $p-p_0$. Recall that $H^0(C,K^m)$ is the space of forms of degree $m$ in $x,y,z$ for $m\le 3$.
+
+\begin{proposition}\label{prop:example}
+\begin{enumerate}
+\item[(i)] The $1$-forms on $C$ that come from $A$ are those given by the linear forms in $y$ and $z$.
+\item[(ii)] The map $j$ is an embedding.
+\item[(iii)] Let $e$ be the extension class \eqref{eq:ext} of $C\subset A$, and take $F=x^2\in H^0(C,K^2)$ and $G=x\in H^0(C,K)$. Then $e\cdot F\cdot G\ne 0$ in $H^1(C,K)$.
+\end{enumerate}
+So the conclusion of Proposition \ref{prop:nonzero} fails for $C\subset A$. By Proposition \ref{prop:key} and the argument of Section \ref{sec:proof}, $A\cup_C(C\times C)$ is not smoothable.
+\end{proposition}
+
+\begin{proof}
+(i) In the chart $z=1$ the form attached to a linear form $\ell$ is $\ell\,dx/f_y$. Since $f$ is even in $x$, the form attached to $x$ is invariant under $\sigma$, and those attached to $y$ and $z$ change sign. The $1$-forms on $A$ are the $1$-forms on $J(C)$ that vanish on $\pi^*J(E)$. On $C$ these are the forms whose trace to $E$ is zero, that is, the anti-invariant ones.
+
+(ii) The differential of $j$ is injective at every point, because $y$ and $z$ have no common zero on $C$. So it is enough to show that $j$ is injective. Suppose $p\neq p'$ and $j(p)=j(p')$. Every element of $J(E)$ has the form $b'-b$ with $b,b'\in E$, so there are $b,b'$ with
+$$p+\pi^*b\sim p'+\pi^*b' .$$
+If the two divisors are equal, then $p$ occurs in $\pi^*b'$ and $p'$ in $\pi^*b$. So $\pi^*b'=p+\sigma p$ and $\pi^*b=p'+\sigma p'$, and equality gives $\sigma p=\sigma p'$, a contradiction. If they are not equal, then $D=p+\pi^*b$ has degree $3$ and $h^0(D)\ge 2$, so $h^0(K-D)\ge 1$ by Riemann--Roch. Hence $K-D\sim s$ for a point $s\in C$. A point on $C$ is determined by its linear equivalence class, so $D+s$ and $p'+\pi^*b'+s$ are both cut out on $C$ by lines. A line that contains the divisor $\pi^*b$ passes through $(1:0:0)$. This is clear if $\pi^*b$ consists of two points, and at a fixed point of $\sigma$ it holds because $f_x=0$ there. The lines through $(1:0:0)$ cut out divisors of the form $\pi^*(b+c)$, as \eqref{eq:quartic} is an equation in $x^2$. So $p+s=\pi^*c$ for some $c\in E$, and $s=\sigma p$. In the same way $s=\sigma p'$, a contradiction.
+
+(iii) By (i) the map $\Omega^1_A|_C\to K$ is the surjection $(y,z):\OO_C^2\to K$, with kernel $N_{C/A}^\vee\cong K^{-1}$. This is the dual of \eqref{eq:ext}. Tensoring with $K^2$ gives the exact sequence
+$$H^0(C,K^2)^{\oplus 2}\xrightarrow{\ (y,z)\ }H^0(C,K^3)\xrightarrow{\ \pm e\ }H^1(C,K).$$
+So $e\cdot x^3=0$ would mean that $x^3=ya+zb$ with quadratic forms $a$ and $b$. This is impossible, because the right side vanishes at $(1:0:0)$.
+\end{proof}
+
+\begin{remark}[The same class as a residue]\label{rem:residue}
+The sets $\{y\ne 0\}$ and $\{z\neq 0\}$ cover $C$, and on their intersection $e$ is represented, up to sign, by $1/(yz)$. So for the Fermat quartic the trace of $e\cdot F\cdot G$ is, up to sign, the sum of the residues of the form attached to $x^3/(yz)$ at the four points with $y=0$. In the chart $z=1$ we have $dx/f_y=-dy/f_x$, and the sum is
+$$\sum_{x^4=-1}\Res_{y=0}\Bigl(-\frac{x^3}{4x^3}\,\frac{dy}{y}\Bigr)=-4\cdot\frac14=-1 .$$
+\end{remark}
+
 \section{Remarks}\label{sec:remarks}
 
 \begin{remark}[Genus $2$]\label{rem:g2}
@@ -283,7 +319,7 @@ Theorem \ref{thm:main} also covers proper flat families $\XX\to B$ over a reduce
 \end{remark}
 
 \begin{remark}[Examples]\label{rem:examples}
-Pairs $(A,C)$ with $g\ge 3$ exist for every $g$: on a general abelian surface with a polarisation $L$ of type $(1,g-1)$, the general member of $|L|$ is a smooth connected curve of genus $g$; see \cite{Ba} and \cite[Ch.~10]{BL}. For $g=3$ these are the bielliptic genus $3$ curves studied by Barth \cite{Ba}.
+Pairs $(A,C)$ with $g\ge 3$ exist for every $g$: on a general abelian surface with a polarisation $L$ of type $(1,g-1)$, the general member of $|L|$ is a smooth connected curve of genus $g$; see \cite{Ba} and \cite[Ch.~10]{BL}. For $g=3$ these are the bielliptic genus $3$ curves studied by Barth \cite{Ba}; the curves of Section \ref{sec:example} are of this kind.
 \end{remark}
 
 \begin{remark}[The surfaces in genus $3$]\label{rem:g3}

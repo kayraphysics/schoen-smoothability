@@ -2,7 +2,7 @@
 
 Kayra Çoban, December 2026. The same text is available as [PDF](paper/Schoen_smoothability.pdf) and [LaTeX](paper/Schoen_smoothability.tex).
 
-**Abstract.**  Let $`A`$ be a complex abelian surface, $`C\subset A`$ a smooth curve of genus $`g\ge 2`$, and $`V`$ the normal crossing surface obtained by gluing $`A`$ and $`C\times C`$ along $`C\subset A`$ and the diagonal of $`C\times C`$. For $`g=2`$ this is the surface that Schoen smoothed to construct his family of surfaces of general type. Ciliberto, Mendes Lopes and Roulleau asked whether $`V`$ is smoothable for $`g\ge 3`$, especially for $`g=3`$. I prove that it is not. In fact I prove more: for $`g\ge 3`$ every flat deformation of $`V`$ over a disc is locally trivial, so the double curve survives in all nearby fibres, whether or not the total space is smooth. The obstruction comes from the extension class of $`0\to T_C\to T_A|_C\to K_C\to 0`$, and it does not vanish because a curve of genus $`g\ge 3`$ carries holomorphic $`1`$-forms that do not come from $`A`$. The argument works for any smooth surface $`Y`$ in place of $`A`$, as long as $`K_Y\cdot C\ge 0`$. It shows that $`Y\cup_C(C\times C)`$ can be smoothed only if $`K_Y|_C`$ is trivial and every holomorphic $`1`$-form on $`C`$ lifts to $`\Omega^1_Y|_C`$. For $`g\ge 3`$ this forces the normal bundle sequence of $`C`$ in $`Y`$ to split. As a further application I obtain non-smoothable examples on every projective K3 surface.
+**Abstract.**  Let $`A`$ be a complex abelian surface, $`C\subset A`$ a smooth curve of genus $`g\ge 2`$, and $`V`$ the normal crossing surface obtained by gluing $`A`$ and $`C\times C`$ along $`C\subset A`$ and the diagonal of $`C\times C`$. For $`g=2`$ this is the surface that Schoen smoothed to construct his family of surfaces of general type. Ciliberto, Mendes Lopes and Roulleau asked whether $`V`$ is smoothable for $`g\ge 3`$, especially for $`g=3`$. I prove that it is not. In fact I prove more: for $`g\ge 3`$ every flat deformation of $`V`$ over a disc is locally trivial, so the double curve survives in all nearby fibres, whether or not the total space is smooth. The obstruction comes from the extension class of $`0\to T_C\to T_A|_C\to K_C\to 0`$, and it does not vanish because a curve of genus $`g\ge 3`$ carries holomorphic $`1`$-forms that do not come from $`A`$. The argument works for any smooth surface $`Y`$ in place of $`A`$, as long as $`K_Y\cdot C\ge 0`$. It shows that $`Y\cup_C(C\times C)`$ can be smoothed only if $`K_Y|_C`$ is trivial and every holomorphic $`1`$-form on $`C`$ lifts to $`\Omega^1_Y|_C`$. For $`g\ge 3`$ this forces the normal bundle sequence of $`C`$ in $`Y`$ to split. For $`g=3`$ I give an explicit example, coming from the Fermat quartic, in which the obstruction can be checked by hand. As a further application I obtain non-smoothable examples on every projective K3 surface.
 
 ## 1. Introduction
 
@@ -38,7 +38,7 @@ Theorem 1.1 follows from (ii), because $`\Omega^1_A|_C`$ is trivial of rank $`2`
 
 **Corollary 1.3.**  Let $`Y`$ be a projective K3 surface and $`H`$ an ample line bundle on $`Y`$. For all sufficiently large $`m`$ and every smooth curve $`C\in|mH|`$, the surface $`Y\cup_C(C\times C)`$ is not the central fibre of a flat family over a disc with smooth general fibre.
 
-The idea is simple. I explain it for $`V=A\cup_C(C\times C)`$. Suppose a deformation of $`V`$ begins to smooth the double curve at order $`t^k`$, so that near $`C`$ it looks like $`ux=t^k`$. Away from $`\Delta`$ we have $`u=t^k/x`$ on the component $`S`$. So the way $`A`$ is glued to $`S`$ along $`C`$ leaves a trace on $`S`$: a first-order deformation of $`S\setminus\Delta`$ with a simple pole along $`\Delta`$. Its polar part is the extension class of $`0\to T_C\to T_A|_C\to N_{C/A}\to 0`$. A polar part that comes from a global object on $`S`$ has to satisfy a condition in $`H^2(S,T_S)`$. I show that for $`g\ge 3`$ this condition fails. The order $`k`$ plays no role, because $`C\times C`$ has unobstructed deformations.
+The idea is simple. I explain it for $`V=A\cup_C(C\times C)`$. Suppose a deformation of $`V`$ begins to smooth the double curve at order $`t^k`$, so that near $`C`$ it looks like $`ux=t^k`$. Away from $`\Delta`$ we have $`u=t^k/x`$ on the component $`S`$. So the way $`A`$ is glued to $`S`$ along $`C`$ leaves a trace on $`S`$: a first-order deformation of $`S\setminus\Delta`$ with a simple pole along $`\Delta`$. Its polar part is the extension class of $`0\to T_C\to T_A|_C\to N_{C/A}\to 0`$. A polar part that comes from a global object on $`S`$ has to satisfy a condition in $`H^2(S,T_S)`$. I show that for $`g\ge 3`$ this condition fails. The order $`k`$ plays no role, because $`C\times C`$ has unobstructed deformations. Section 8 contains an explicit example with $`g=3`$, where the whole obstruction reduces to the fact that $`x^3`$ is not in the ideal $`(y,z)`$.
 
 ## 2. Notation
 
@@ -282,9 +282,59 @@ H^0(Y,\Omega^1_Y)\to H^0(C,\Omega^1_Y|_C)\to H^1(Y,\Omega^1_Y(-mH))=0
 
 and $`H^0(Y,\Omega^1_Y)=0`$ give $`H^0(C,\Omega^1_Y|_C)=0`$. But $`H^0(C,K)\neq 0`$, so condition (ii) of Theorem 1.2 fails. ∎
 
-## 8. Remarks
+## 8. An explicit example in genus 3
 
-**Remark 8.1 (Genus $`2`$).**  The proof shows exactly where $`g\ge 3`$ is needed for $`Y=A`$. If $`g=2`$, the restriction map $`H^0(A,\Omega^1_A)\to H^0(C,K)`$ is an isomorphism, since a $`1`$-form that vanishes on $`C`$ would force $`C`$ to be an elliptic curve. So every $`G`$ extends to $`T_A|_C`$, and $`G\cdot e=0`$ for all $`G`$. The dual of $`H^2(S,T_S)`$ is
+For $`g=3`$ the obstruction can be computed by hand. Let $`C\subset\mathbb{P}^2`$ be a smooth quartic with an equation
+
+```math
+f=x^4+x^2\,q(y,z)+r(y,z)=0 , \tag{8.1}
+```
+
+for example the Fermat quartic $`x^4+y^4+z^4=0`$. Let $`\sigma(x:y:z)=(-x:y:z)`$. The point $`(1:0:0)`$ is not on $`C`$, so $`\sigma`$ has exactly four fixed points on $`C`$, the points with $`x=0`$. By the Hurwitz formula $`E=C/\sigma`$ is an elliptic curve. Let $`\pi:C\to E`$ be the quotient map and put
+
+```math
+A=J(C)/\pi^*J(E).
+```
+
+This is an abelian surface. Fix $`p_0\in C`$ and let $`j:C\to A`$ be the map that sends $`p`$ to the class of $`p-p_0`$. Recall that $`H^0(C,K^m)`$ is the space of forms of degree $`m`$ in $`x,y,z`$ for $`m\le 3`$.
+
+**Proposition 8.1.**
+
+**(i)** The $`1`$-forms on $`C`$ that come from $`A`$ are those given by the linear forms in $`y`$ and $`z`$.
+
+**(ii)** The map $`j`$ is an embedding.
+
+**(iii)** Let $`e`$ be the extension class (2.2) of $`C\subset A`$, and take $`F=x^2\in H^0(C,K^2)`$ and $`G=x\in H^0(C,K)`$. Then $`e\cdot F\cdot G\ne 0`$ in $`H^1(C,K)`$.
+
+So the conclusion of Proposition 6.2 fails for $`C\subset A`$. By Proposition 5.1 and the argument of Section 7, $`A\cup_C(C\times C)`$ is not smoothable.
+
+*Proof.*  (i) In the chart $`z=1`$ the form attached to a linear form $`\ell`$ is $`\ell\,dx/f_y`$. Since $`f`$ is even in $`x`$, the form attached to $`x`$ is invariant under $`\sigma`$, and those attached to $`y`$ and $`z`$ change sign. The $`1`$-forms on $`A`$ are the $`1`$-forms on $`J(C)`$ that vanish on $`\pi^*J(E)`$. On $`C`$ these are the forms whose trace to $`E`$ is zero, that is, the anti-invariant ones.
+
+(ii) The differential of $`j`$ is injective at every point, because $`y`$ and $`z`$ have no common zero on $`C`$. So it is enough to show that $`j`$ is injective. Suppose $`p\neq p'`$ and $`j(p)=j(p')`$. Every element of $`J(E)`$ has the form $`b'-b`$ with $`b,b'\in E`$, so there are $`b,b'`$ with
+
+```math
+p+\pi^*b\sim p'+\pi^*b' .
+```
+
+If the two divisors are equal, then $`p`$ occurs in $`\pi^*b'`$ and $`p'`$ in $`\pi^*b`$. So $`\pi^*b'=p+\sigma p`$ and $`\pi^*b=p'+\sigma p'`$, and equality gives $`\sigma p=\sigma p'`$, a contradiction. If they are not equal, then $`D=p+\pi^*b`$ has degree $`3`$ and $`h^0(D)\ge 2`$, so $`h^0(K-D)\ge 1`$ by Riemann–Roch. Hence $`K-D\sim s`$ for a point $`s\in C`$. A point on $`C`$ is determined by its linear equivalence class, so $`D+s`$ and $`p'+\pi^*b'+s`$ are both cut out on $`C`$ by lines. A line that contains the divisor $`\pi^*b`$ passes through $`(1:0:0)`$. This is clear if $`\pi^*b`$ consists of two points, and at a fixed point of $`\sigma`$ it holds because $`f_x=0`$ there. The lines through $`(1:0:0)`$ cut out divisors of the form $`\pi^*(b+c)`$, as (8.1) is an equation in $`x^2`$. So $`p+s=\pi^*c`$ for some $`c\in E`$, and $`s=\sigma p`$. In the same way $`s=\sigma p'`$, a contradiction.
+
+(iii) By (i) the map $`\Omega^1_A|_C\to K`$ is the surjection $`(y,z):\mathcal{O}_C^2\to K`$, with kernel $`N_{C/A}^\vee\cong K^{-1}`$. This is the dual of (2.2). Tensoring with $`K^2`$ gives the exact sequence
+
+```math
+H^0(C,K^2)^{\oplus 2}\xrightarrow{\ (y,z)\ }H^0(C,K^3)\xrightarrow{\ \pm e\ }H^1(C,K).
+```
+
+So $`e\cdot x^3=0`$ would mean that $`x^3=ya+zb`$ with quadratic forms $`a`$ and $`b`$. This is impossible, because the right side vanishes at $`(1:0:0)`$.  ∎
+
+**Remark 8.2 (The same class as a residue).**  The sets $`\{y\ne 0\}`$ and $`\{z\neq 0\}`$ cover $`C`$, and on their intersection $`e`$ is represented, up to sign, by $`1/(yz)`$. So for the Fermat quartic the trace of $`e\cdot F\cdot G`$ is, up to sign, the sum of the residues of the form attached to $`x^3/(yz)`$ at the four points with $`y=0`$. In the chart $`z=1`$ we have $`dx/f_y=-dy/f_x`$, and the sum is
+
+```math
+\sum_{x^4=-1}\mathrm{Res}_{y=0}\Bigl(-\frac{x^3}{4x^3}\,\frac{dy}{y}\Bigr)=-4\cdot\frac14=-1 .
+```
+
+## 9. Remarks
+
+**Remark 9.1 (Genus $`2`$).**  The proof shows exactly where $`g\ge 3`$ is needed for $`Y=A`$. If $`g=2`$, the restriction map $`H^0(A,\Omega^1_A)\to H^0(C,K)`$ is an isomorphism, since a $`1`$-form that vanishes on $`C`$ would force $`C`$ to be an elliptic curve. So every $`G`$ extends to $`T_A|_C`$, and $`G\cdot e=0`$ for all $`G`$. The dual of $`H^2(S,T_S)`$ is
 
 ```math
 H^0(S,\Omega^1_S\otimes\omega_S)=H^0(K^2)\otimes H^0(K)\ \oplus\ H^0(K)\otimes H^0(K^2),
@@ -292,19 +342,19 @@ H^0(S,\Omega^1_S\otimes\omega_S)=H^0(K^2)\otimes H^0(K)\ \oplus\ H^0(K)\otimes H
 
 which is spanned by the maps $`\psi`$ from Proposition 6.2 and their mirror images under exchanging the two factors. All of them vanish on $`\partial(\iota\,\tau(e))`$, so $`\partial(\iota\,\tau(e))=0`$ for $`g=2`$. This agrees with Schoen's theorem that $`V`$ is smoothable in genus $`2`$.
 
-**Remark 8.2 (The condition can hold).**  The splitting in Theorem 1.2(iii) does occur. Suppose $`K_Y`$ is trivial and $`C`$ is a component of the fixed locus of an involution of $`Y`$. Then $`T_Y|_C`$ is the direct sum of the two eigenbundles, which are $`T_C`$ and a copy of $`N_{C/Y}`$, so the sequence splits. An example is the double cover $`Y`$ of the projective plane branched along a smooth sextic, where $`Y`$ is a K3 surface and $`C`$ is the ramification curve, of genus $`10`$. For this pair my obstruction vanishes, and Theorem 1.2 says nothing about smoothability. In particular Corollary 1.3 cannot be extended to all curves on K3 surfaces by this argument.
+**Remark 9.2 (The condition can hold).**  The splitting in Theorem 1.2(iii) does occur. Suppose $`K_Y`$ is trivial and $`C`$ is a component of the fixed locus of an involution of $`Y`$. Then $`T_Y|_C`$ is the direct sum of the two eigenbundles, which are $`T_C`$ and a copy of $`N_{C/Y}`$, so the sequence splits. An example is the double cover $`Y`$ of the projective plane branched along a smooth sextic, where $`Y`$ is a K3 surface and $`C`$ is the ramification curve, of genus $`10`$. For this pair my obstruction vanishes, and Theorem 1.2 says nothing about smoothability. In particular Corollary 1.3 cannot be extended to all curves on K3 surfaces by this argument.
 
-**Remark 8.3 (First order).**  Let $`Y=A`$ and $`g\ge 3`$. For $`k=1`$, Theorem 1.1(a) says that the generator of $`H^0(T^1_V)=\mathbb{C}`$ does not lift to $`\mathrm{Ext}^1(\Omega_V,\mathcal{O}_V)`$. Equivalently, its image under the map $`H^0(T^1_V)\to H^2(V,\Theta_V)`$, where $`\Theta_V`$ is the sheaf of derivations of $`\mathcal{O}_V`$, is not zero. So $`V`$ is a $`d`$-semistable surface whose smoothing is already obstructed at first order.
+**Remark 9.3 (First order).**  Let $`Y=A`$ and $`g\ge 3`$. For $`k=1`$, Theorem 1.1(a) says that the generator of $`H^0(T^1_V)=\mathbb{C}`$ does not lift to $`\mathrm{Ext}^1(\Omega_V,\mathcal{O}_V)`$. Equivalently, its image under the map $`H^0(T^1_V)\to H^2(V,\Theta_V)`$, where $`\Theta_V`$ is the sheaf of derivations of $`\mathcal{O}_V`$, is not zero. So $`V`$ is a $`d`$-semistable surface whose smoothing is already obstructed at first order.
 
-**Remark 8.4 (Larger bases).**  Theorem 1.1 also covers proper flat families $`\mathcal{X}\to B`$ over a reduced irreducible base of any dimension. The set of points of $`B`$ with singular fibre is a closed analytic subset. Let $`0\in B`$ be a point with fibre $`V`$. If some fibres near $`0`$ were smooth, there would be a holomorphic disc through $`0`$ whose other points have smooth fibres, and this is excluded by Theorem 1.1(b).
+**Remark 9.4 (Larger bases).**  Theorem 1.1 also covers proper flat families $`\mathcal{X}\to B`$ over a reduced irreducible base of any dimension. The set of points of $`B`$ with singular fibre is a closed analytic subset. Let $`0\in B`$ be a point with fibre $`V`$. If some fibres near $`0`$ were smooth, there would be a holomorphic disc through $`0`$ whose other points have smooth fibres, and this is excluded by Theorem 1.1(b).
 
-**Remark 8.5 (Examples).**  Pairs $`(A,C)`$ with $`g\ge 3`$ exist for every $`g`$: on a general abelian surface with a polarisation $`L`$ of type $`(1,g-1)`$, the general member of $`|L|`$ is a smooth connected curve of genus $`g`$; see [2] and [3, Ch. 10]. For $`g=3`$ these are the bielliptic genus $`3`$ curves studied by Barth [2].
+**Remark 9.5 (Examples).**  Pairs $`(A,C)`$ with $`g\ge 3`$ exist for every $`g`$: on a general abelian surface with a polarisation $`L`$ of type $`(1,g-1)`$, the general member of $`|L|`$ is a smooth connected curve of genus $`g`$; see [2] and [3, Ch. 10]. For $`g=3`$ these are the bielliptic genus $`3`$ curves studied by Barth [2]; the curves of Section 8 are of this kind.
 
-**Remark 8.6 (The surfaces in genus $`3`$).**  In [4, Remark 2.7] the authors describe the interesting properties that a smoothing of $`V`$ would have for $`g=3`$. Theorem 1.1 shows that no such surface can be obtained by smoothing $`V`$. It does not say that surfaces with these properties do not exist.
+**Remark 9.6 (The surfaces in genus $`3`$).**  In [4, Remark 2.7] the authors describe the interesting properties that a smoothing of $`V`$ would have for $`g=3`$. Theorem 1.1 shows that no such surface can be obtained by smoothing $`V`$. It does not say that surfaces with these properties do not exist.
 
-**Question 8.7.**  Can the surfaces envisaged in [4, Remark 2.7] for $`g=3`$ be obtained from a different degeneration?
+**Question 9.7.**  Can the surfaces envisaged in [4, Remark 2.7] for $`g=3`$ be obtained from a different degeneration?
 
-**Question 8.8.**  Is $`Y\cup_C(C\times C)`$ smoothable for the double plane of Remark 8.2?
+**Question 9.8.**  Is $`Y\cup_C(C\times C)`$ smoothable for the double plane of Remark 9.2?
 
 ## References
 

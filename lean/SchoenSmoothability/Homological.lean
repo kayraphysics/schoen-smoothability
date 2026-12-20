@@ -34,6 +34,21 @@ theorem comp_eq_zero_of_extends {E : ShortComplex C} (hE : E.ShortExact) {Y : C}
     hE.extClass.comp (Ext.mk₀ G) (add_zero 1) = 0 := by
   rw [← h, ← Ext.mk₀_comp_mk₀, hE.extClass_comp_assoc]
 
+/-- If the class of an extension is zero, the extension splits. -/
+theorem exists_retraction {E : ShortComplex C} (hE : E.ShortExact) (h : hE.extClass = 0) :
+    ∃ r : E.X₂ ⟶ E.X₁, E.f ≫ r = 𝟙 E.X₁ :=
+  extends_of_comp_eq_zero hE (𝟙 E.X₁) (by rw [h, Ext.zero_comp])
+
+/-- The step in the proof of Corollary 1.3: if `Hom(O, M) = 0` and `Ext¹(O, M') = 0`, then
+`Hom(O, M'') = 0` for a short exact sequence `0 → M' → M → M'' → 0`. -/
+theorem hom_eq_zero_of_ext {S : ShortComplex C} (hS : S.ShortExact) {O : C}
+    (h0 : ∀ a : O ⟶ S.X₂, a = 0) (h1 : ∀ a : Ext O S.X₁ 1, a = 0) (s : O ⟶ S.X₃) : s = 0 := by
+  obtain ⟨x, hx⟩ := Ext.covariant_sequence_exact₃ O hS (Ext.mk₀ s) (zero_add 1) (h1 _)
+  obtain ⟨a, rfl⟩ := (Ext.mk₀_bijective O S.X₂).2 x
+  apply (Ext.mk₀_bijective O S.X₃).1
+  rw [← hx, h0 a]
+  simp
+
 /-- **The dimension count in the proof of Theorem 1.1.** Suppose the middle term is `O ⊞ O`
 (for the paper: the tangent bundle of an abelian surface is trivial), `End O` is
 one-dimensional (`H⁰(C, O_C) = ℂ`), and `Hom(T, O)` has dimension at least `3`

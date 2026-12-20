@@ -1,3 +1,4 @@
 import SchoenSmoothability.Local
 import SchoenSmoothability.Homological
 import SchoenSmoothability.Main
+import SchoenSmoothability.Example

@@ -14,11 +14,14 @@ Let $`A`$ be an abelian surface, $`C\subset A`$ a smooth curve of genus $`g`$, a
 
 **Idea.** If a deformation looks like $`ux=t^k`$ along the double curve, then $`u=t^k/x`$ on $`C\times C`$. This gives a class in $`H^1(T_S(\Delta))`$, where $`S=C\times C`$, whose polar part is the extension class $`e`$ of $`0\to T_C\to T_A|_C\to K_C\to 0`$. Such a class can exist only if $`e\cdot F\cdot G=0`$ for all $`F\in H^0(K_C^2)`$ and $`G\in H^0(K_C)`$. This forces every holomorphic 1-form on $`C`$ to come from $`A`$. But $`A`$ has only two independent 1-forms, and $`C`$ has $`g\ge 3`$.
 
+**An example to check by hand (g = 3).** Let $`C`$ be the Fermat quartic $`x^4+y^4+z^4=0`$, let $`E`$ be its quotient by $`x\mapsto -x`$, and let $`A=J(C)/E`$. This is an abelian surface that contains $`C`$. The 1-forms on $`C`$ correspond to $`x,y,z`$, and those from $`A`$ are spanned by $`y`$ and $`z`$. With $`F=x^2`$ and $`G=x`$ the obstruction $`e\cdot F\cdot G`$ is non-zero because $`x^3`$ is not in the ideal $`(y,z)`$. Details are in Section 8 of the proof.
+
 - [Complete proof](PROOF.md) ([PDF](paper/Schoen_smoothability.pdf), [LaTeX](paper/Schoen_smoothability.tex))
 - [What Lean verifies, and what it does not](LEAN_REVIEW.md)
 - [Lean code](lean/SchoenSmoothability)
 - [Exact check of the polar part for k = 1, 2, 3, 4](verify/verify_polar.py)
 - [Exact check of the genus condition for g = 2, …, 8](verify/verify_genus.py)
+- [Exact check of the genus 3 example](verify/verify_example.py)
 
 ## Status
 
@@ -35,6 +38,7 @@ Let $`A`$ be an abelian surface, $`C\subset A`$ a smooth curve of genus $`g`$, a
 ```sh
 python3 verify/verify_polar.py
 python3 verify/verify_genus.py
+python3 verify/verify_example.py
 cd lean && lake exe cache get && lake build && lake env lean Audit.lean
 ```
 
