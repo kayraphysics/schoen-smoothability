@@ -28,7 +28,13 @@ theorem extends_of_comp_eq_zero {E : ShortComplex C} (hE : E.ShortExact) {Y : C}
   refine ⟨G', (Ext.mk₀_bijective E.X₁ Y).1 ?_⟩
   simpa using hx₂
 
-/-- **Corollary 6.2, the dimension count.** Suppose the middle term is `O ⊞ O`
+/-- The converse of `extends_of_comp_eq_zero`. -/
+theorem comp_eq_zero_of_extends {E : ShortComplex C} (hE : E.ShortExact) {Y : C}
+    (G : E.X₁ ⟶ Y) (G' : E.X₂ ⟶ Y) (h : E.f ≫ G' = G) :
+    hE.extClass.comp (Ext.mk₀ G) (add_zero 1) = 0 := by
+  rw [← h, ← Ext.mk₀_comp_mk₀, hE.extClass_comp_assoc]
+
+/-- **The dimension count in the proof of Theorem 1.1.** Suppose the middle term is `O ⊞ O`
 (for the paper: the tangent bundle of an abelian surface is trivial), `End O` is
 one-dimensional (`H⁰(C, O_C) = ℂ`), and `Hom(T, O)` has dimension at least `3`
 (`h⁰(C, K) = g ≥ 3`). Then some `G : T ⟶ O` satisfies `G · e ≠ 0`. -/
@@ -72,7 +78,7 @@ theorem connecting_eq_zero_of_lift {S : ShortComplex C} (hS : S.ShortExact) {U :
   obtain ⟨y, rfl⟩ := h
   rw [Ext.comp_assoc_of_second_deg_zero, hS.comp_extClass, Ext.comp_zero]
 
-/-- **Proposition 6.3, the homological step.** Let `φ : S ⟶ S'` be a map of short exact
+/-- **Proposition 6.2, the homological step.** Let `φ : S ⟶ S'` be a map of short exact
 sequences and `x ∈ Ext¹(U, S.X₃)`. Suppose `Ext¹(U, S'.X₃)` and `Ext²(U, S'.X₁)` are
 one-dimensional and `Ext²(U, S'.X₂) = 0`. If the image of `x` in `Ext¹(U, S'.X₃)` is not
 zero, then the image of `x` under the connecting map of `S` is not zero. -/

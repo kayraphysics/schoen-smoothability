@@ -4,6 +4,14 @@ Let $`A`$ be an abelian surface, $`C\subset A`$ a smooth curve of genus $`g`$, a
 
 **Theorem.** For $`g\ge 3`$, every flat deformation of $`V`$ over a disc is locally trivial. So $`V`$ is not smoothable, whether or not the total space is required to be smooth.
 
+**General form.** The argument works for a smooth curve $`C`$ of genus $`g\ge 2`$ in any smooth surface $`Y`$ with $`K_Y\cdot C\ge 0`$. If $`Y\cup_C(C\times C)`$ has a flat deformation that is not locally trivial, for example a smoothing, then:
+
+1. $`K_Y|_C`$ is trivial;
+2. every holomorphic 1-form on $`C`$ lifts to a section of $`\Omega^1_Y|_C`$;
+3. for $`g\ge 3`$, the normal bundle sequence $`0\to T_C\to T_Y|_C\to N_{C/Y}\to 0`$ splits.
+
+**K3 surfaces.** If $`H`$ is an ample line bundle on a projective K3 surface $`Y`$, then $`Y\cup_C(C\times C)`$ is not smoothable for any smooth $`C\in|mH|`$ with $`m`$ large enough. This argument does not cover every curve on a K3 surface: the splitting in 3 does occur for some of them, and there the question stays open here.
+
 **Idea.** If a deformation looks like $`ux=t^k`$ along the double curve, then $`u=t^k/x`$ on $`C\times C`$. This gives a class in $`H^1(T_S(\Delta))`$, where $`S=C\times C`$, whose polar part is the extension class $`e`$ of $`0\to T_C\to T_A|_C\to K_C\to 0`$. Such a class can exist only if $`e\cdot F\cdot G=0`$ for all $`F\in H^0(K_C^2)`$ and $`G\in H^0(K_C)`$. This forces every holomorphic 1-form on $`C`$ to come from $`A`$. But $`A`$ has only two independent 1-forms, and $`C`$ has $`g\ge 3`$.
 
 - [Complete proof](PROOF.md) ([PDF](paper/Schoen_smoothability.pdf), [LaTeX](paper/Schoen_smoothability.tex))
@@ -20,7 +28,7 @@ Let $`A`$ be an abelian surface, $`C\subset A`$ a smooth curve of genus $`g`$, a
 | Lean | 🟡 **partial**: the algebra and the homological argument are verified; the complex geometry is assumed as listed hypotheses |
 | Python | exact tests of random and explicit instances; evidence, not a proof |
 | Independent expert review | none yet |
-| Earlier solutions | none found in a limited literature search; no priority is claimed |
+| Earlier solutions | none found in a limited literature search, which for the general form was only brief; no priority is claimed |
 
 ## Reproduce
 
