@@ -46,6 +46,6 @@ Python needs only the standard library. Lean is pinned to 4.37.1 with Mathlib v4
 
 ## Credits
 
-The proof, the Lean code and the checks were produced by Claude (Anthropic). Kayra Çoban chose the problem and directed the work. An earlier version, which covered only smoothings with smooth total space, was developed by Kayra Çoban with Claude and ChatGPT (OpenAI).
+I chose this problem and directed the work. A considerable part of the solution is due to Anthropic's Claude: it verified the proof in its present form and wrote the paper, the Lean code and the Python checks.
 
 Corrections are welcome: please open an issue. The step that most deserves a critical reading is Proposition 5.1.
