@@ -2,7 +2,7 @@
 
 Kayra Çoban, December 2026. The same text is available as [PDF](paper/Schoen_smoothability.pdf) and [LaTeX](paper/Schoen_smoothability.tex).
 
-**Abstract.**  Let $`A`$ be a complex abelian surface, $`C\subset A`$ a smooth curve of genus $`g\ge 2`$, and $`V`$ the normal crossing surface obtained by gluing $`A`$ and $`C\times C`$ along $`C\subset A`$ and the diagonal of $`C\times C`$. For $`g=2`$ this is the surface that Schoen smoothed to construct his family of surfaces of general type. Ciliberto, Mendes Lopes and Roulleau asked whether $`V`$ is smoothable for $`g\ge 3`$, especially for $`g=3`$. I prove that it is not. In fact I prove more: for $`g\ge 3`$ every flat deformation of $`V`$ over a disc is locally trivial, so the double curve survives in all nearby fibres, whether or not the total space is smooth. The obstruction comes from the extension class of $`0\to T_C\to T_A|_C\to K_C\to 0`$, and it does not vanish because a curve of genus $`g\ge 3`$ carries holomorphic $`1`$-forms that do not come from $`A`$. The argument works for any smooth surface $`Y`$ in place of $`A`$, as long as $`K_Y\cdot C\ge 0`$. It shows that $`Y\cup_C(C\times C)`$ can be smoothed only if $`K_Y|_C`$ is trivial and every holomorphic $`1`$-form on $`C`$ lifts to $`\Omega^1_Y|_C`$. For $`g\ge 3`$ this forces the normal bundle sequence of $`C`$ in $`Y`$ to split. For $`g=3`$ I give an explicit example, coming from the Fermat quartic, in which the obstruction can be checked by hand. As a further application I obtain non-smoothable examples on every projective K3 surface.
+**Abstract.**  Let $`A`$ be a complex abelian surface, $`C\subset A`$ a smooth curve of genus $`g\ge 2`$, and $`V`$ the normal crossing surface obtained by gluing $`A`$ and $`C\times C`$ along $`C\subset A`$ and the diagonal of $`C\times C`$. For $`g=2`$ this is the surface that Schoen smoothed to construct his family of surfaces of general type. Ciliberto, Mendes Lopes and Roulleau wrote that it is not known whether $`V`$ is smoothable for $`g\ge 3`$, and found the case $`g=3`$ especially intriguing. I prove that it is not smoothable. In fact I prove more: for $`g\ge 3`$ every flat deformation of $`V`$ over a disc is locally trivial along the double curve, so this curve survives in all nearby fibres, whether or not the total space is smooth. The obstruction comes from the extension class of $`0\to T_C\to T_A|_C\to K_C\to 0`$, and it does not vanish because a curve of genus $`g\ge 3`$ carries holomorphic $`1`$-forms that do not come from $`A`$. The argument works for any smooth surface $`Y`$ in place of $`A`$, as long as $`K_Y\cdot C\ge 0`$. It shows that $`Y\cup_C(C\times C)`$ can be smoothed only if $`K_Y|_C`$ is trivial and every holomorphic $`1`$-form on $`C`$ lifts to $`\Omega^1_Y|_C`$. For $`g\ge 3`$ this forces the normal bundle sequence of $`C`$ in $`Y`$ to split. For $`g=3`$ I give an explicit example, coming from the Fermat quartic, in which the obstruction can be checked by hand. As a further application I obtain non-smoothable examples on every projective K3 surface.
 
 ## 1. Introduction
 
@@ -154,7 +154,7 @@ be the image of $`e`$.
 
 *Comparing two deformations of $`S\setminus\Delta`$.* By Lemma 4.2 there is a deformation $`\mathcal{S}'`$ of $`S`$ over $`D_k`$ that extends $`\mathcal{S}_{k-1}`$. Over $`S\setminus\Delta`$, which is open in $`V`$, we have two deformations over $`D_k`$, namely $`\mathcal{V}|_{S\setminus\Delta}`$ and $`\mathcal{S}'|_{S\setminus\Delta}`$, and both restrict to $`\mathcal{S}_{k-1}|_{S\setminus\Delta}`$ over $`D_{k-1}`$.
 
-Cover $`\Delta`$ by finitely many open sets $`M_i\subset S`$ on which charts $`z_i,u_i,x_i,h_i`$ as in Proposition 3.1 exist. Choose them so small that $`(z_i,x_i)`$ maps $`M_i`$ isomorphically onto a polydisc, with $`\Delta\cap M_i=\{x_i=0\}`$. Write $`M_i^\circ=M_i\setminus\Delta`$. On $`\mathcal{V}|_{M_i^\circ}`$ the function $`x_i`$ is invertible, so $`u_i=t^kh_i(z_i)/x_i`$, and $`(z_i,x_i)`$ are coordinates that identify $`\mathcal{V}|_{M_i^\circ}`$ with $`M_i^\circ\times D_k`$. On $`\mathcal{S}'|_{M_i}`$ choose functions $`\tilde z_i,\tilde x_i`$ that lift the restrictions of $`z_i,x_i`$ to $`\mathcal{S}_{k-1}|_{M_i}`$; this is possible since $`M_i`$ is Stein. They are coordinates on $`\mathcal{S}'|_{M_i}`$. Let
+Cover $`C`$ by finitely many open sets $`W_i\subset V`$ on which charts $`z_i,u_i,x_i,h_i`$ as in Proposition 3.1 exist, and put $`M_i=W_i\cap S`$. Choose the $`W_i`$ so small that $`(z_i,x_i)`$ maps $`M_i`$ isomorphically onto a polydisc, with $`\Delta\cap M_i=\{x_i=0\}`$. Write $`M_i^\circ=M_i\setminus\Delta`$. On $`\mathcal{V}|_{M_i^\circ}`$ the function $`x_i`$ is invertible, so $`u_i=t^kh_i(z_i)/x_i`$, and $`(z_i,x_i)`$ are coordinates that identify $`\mathcal{V}|_{M_i^\circ}`$ with $`M_i^\circ\times D_k`$. On $`\mathcal{S}'|_{M_i}`$ choose functions $`\tilde z_i,\tilde x_i`$ that lift the restrictions of $`z_i,x_i`$ to $`\mathcal{S}_{k-1}|_{M_i}`$; this is possible since $`M_i`$ is Stein. They are coordinates on $`\mathcal{S}'|_{M_i}`$. Let
 
 ```math
 \theta_i:\mathcal{V}|_{M_i^\circ}\to\mathcal{S}'|_{M_i^\circ}
@@ -184,7 +184,7 @@ where $`\beta_{ij}(z_i)=\beta(z_i,0,0)`$. In the same way $`\kappa_{ij}(x_j)`$ e
 
 where $`\partial_{z_j}`$ is the vector field with $`\partial_{z_j}(z_j)=1`$ and $`\partial_{z_j}(x_j)=0`$; along $`\Delta=\{x_j=0\}`$ it is tangent to $`\Delta`$. So $`(\kappa_{ij})`$ is a Čech cocycle that defines a class in $`H^1(S,T_S(\Delta))`$, and its restriction to $`\Delta`$ is the cocycle (5.1).
 
-*Comparison with $`e`$.* On $`Y`$ near $`C`$ the functions $`z_i,u_i`$ are coordinates, and there $`z_j=P(z_i,0,0)+u_i\beta(z_i,u_i,0)`$. So along $`C`$
+*Comparison with $`e`$.* On $`W_i\cap Y`$ the functions $`z_i,u_i`$ are coordinates, and near $`C`$ we have $`z_j=P(z_i,0,0)+u_i\beta(z_i,u_i,0)`$. So along $`C`$
 
 ```math
 \partial_{u_i}=\beta_{ij}\,\partial_{z_j}+\alpha_{ij}\,\partial_{u_j}
@@ -192,7 +192,7 @@ where $`\partial_{z_j}`$ is the vector field with $`\partial_{z_j}(z_j)=1`$ and 
 
 for some function $`\alpha_{ij}`$. Let $`s_i:N_{C/Y}\to T_Y|_C`$ be the local splitting of (2.2) with $`s_i([\partial_{u_i}])=\partial_{u_i}`$. Then $`(s_i-s_j)([\partial_{u_i}])=\beta_{ij}\partial_{z_j}`$, so $`e`$ is represented by the cocycle $`\beta_{ij}\,\partial_{z_j}\otimes[\partial_{u_i}]^\vee`$. The isomorphism $`\tau=h_i[\partial_{u_i}]\otimes[\partial_{x_i}]`$ sends $`[\partial_{u_i}]^\vee`$ to $`h_i[\partial_{x_i}]`$, which is $`h_i/x_i`$ in $`\mathcal{O}_S(\Delta)|_\Delta`$. Thus (5.1) represents $`-\iota\,\tau(e)`$.  ∎
 
-**Remark 5.2.**  When the total space $`\mathcal{X}`$ of a smoothing is itself smooth, the class in the proof has a familiar meaning. In that case $`N_{S/\mathcal{X}}\cong\mathcal{O}_S(-\Delta)`$, and the class is, up to sign, the extension class of $`0\to T_S\to T_{\mathcal{X}}|_S\to\mathcal{O}_S(-\Delta)\to 0`$. Along $`\Delta`$ this sequence contains (2.2), which forces the restriction to be $`\iota\,\tau(e)`$. The proof above shows that the same thing happens at every order $`k`$, without any smoothness of $`\mathcal{X}`$.
+**Remark 5.2.**  When the total space $`\mathcal{X}`$ of a smoothing is itself smooth, the class in the proof has a familiar meaning. In that case $`N_{S/\mathcal{X}}\cong\mathcal{O}_S(-\Delta)`$, and $`k=1`$. If $`\mathcal{S}'`$ is the trivial deformation $`S\times D_1`$, the class is, up to sign, the extension class of $`0\to T_S\to T_{\mathcal{X}}|_S\to\mathcal{O}_S(-\Delta)\to 0`$. Another choice of $`\mathcal{S}'`$ changes it by the image of an element of $`H^1(S,T_S)`$, which does not affect the restriction to $`\Delta`$. Along $`\Delta`$ this sequence contains (2.2), which forces the restriction to be $`\iota\,\tau(e)`$. The proof above shows that the same thing happens at every order $`k`$, without any smoothness of $`\mathcal{X}`$.
 
 ## 6. What the obstruction means
 
@@ -242,7 +242,7 @@ Now fix $`G`$. By Serre duality $`H^1(C,K^{-1})`$ is dual to $`H^0(C,K^2)`$, and
 
 **Lemma 6.3.**  If $`g\ge 3`$, the multiplication map $`H^0(C,K)\otimes H^0(C,K^2)\to H^0(C,K^3)`$ is surjective.
 
-*Proof.*  If $`C`$ is not hyperelliptic, this follows from Noether's theorem that the canonical ring is generated in degree one [1, p. 117]. If $`C`$ is hyperelliptic with equation $`y^2=f(s)`$, let $`P_d`$ be the space of polynomials in $`s`$ of degree at most $`d`$. Then $`K`$ is the pull-back of $`\mathcal{O}(g-1)`$ from the projective line, and
+*Proof.*  If $`C`$ is not hyperelliptic, this follows from Noether's theorem that the canonical ring is generated in degree one [1, p. 117]. If $`C`$ is hyperelliptic with equation $`y^2=f(s)`$, let $`P_d`$ be the space of polynomials in $`s`$ of degree at most $`d`$, with $`P_d=0`$ for $`d<0`$. Then $`K`$ is the pull-back of $`\mathcal{O}(g-1)`$ from the projective line, and
 
 ```math
 H^0(C,K^m)=P_{m(g-1)}\oplus P_{m(g-1)-g-1}\,y .
@@ -262,13 +262,13 @@ It remains to treat families over a disc.
 
 **Lemma 7.1.**  Let $`f:\mathcal{X}\to B`$ be a flat holomorphic map from a complex space to a disc, with $`f^{-1}(0)=V`$. If the restriction of $`\mathcal{X}`$ to $`D_k`$ is locally trivial for every $`k`$, then near every $`p\in C`$ the map $`f`$ is isomorphic to the projection $`(V,p)\times B\to B`$. In particular $`f^{-1}(t)`$ is singular for all $`t`$ close to $`0`$.
 
-*Proof.*  Since $`V`$ is a hypersurface germ in $`\mathbb{C}^3`$ at $`p`$, the germ of $`\mathcal{X}`$ at $`p`$ is a hypersurface $`\{\Phi(z,u,x,t)=0\}`$ in $`\mathbb{C}^3\times B`$ with $`\Phi(z,u,x,0)=ux`$. For fixed $`(z,t)`$ near $`0`$, the function $`\Phi`$ has a non-degenerate critical point in $`(u,x)`$. By the Morse lemma with parameters [6] we can change the coordinates $`u,x`$, depending on $`z`$ and $`t`$, so that
+*Proof.*  Since $`V`$ is a hypersurface germ in $`\mathbb{C}^3`$ at $`p`$, the germ of $`\mathcal{X}`$ at $`p`$ is a hypersurface $`\{\Phi(z,u,x,t)=0\}`$ in $`\mathbb{C}^3\times B`$. After a choice of coordinates, and after multiplying $`\Phi`$ by a unit, we have $`\Phi(z,u,x,0)=ux`$. For fixed $`(z,t)`$ near $`0`$, the function $`\Phi`$ has a non-degenerate critical point in $`(u,x)`$. By the Morse lemma with parameters [6] we can change the coordinates $`u,x`$, depending on $`z`$ and $`t`$ and keeping $`z`$ and $`t`$ fixed, so that
 
 ```math
 \Phi=ux-\varphi(z,t),\qquad \varphi(z,0)=0 .
 ```
 
-Suppose $`\varphi\neq 0`$ and write $`\varphi=t^kc(z)+O(t^{k+1})`$ with $`k\ge 1`$ and $`c\neq 0`$. The restriction $`\mathcal{V}`$ of $`\mathcal{X}`$ to $`D_k`$ is given near $`p`$ by $`ux=t^kc(z)`$. Since $`\mathcal{V}`$ and its restriction to $`D_{k-1}`$ are locally trivial, $`\tau(\mathcal{V})=0`$ by Proposition 3.1(iii). On the other hand, $`\tau(\mathcal{V})`$ is given near $`p`$ by $`c`$, which is not zero. This contradiction shows $`\varphi=0`$, so $`\mathcal{X}=\{ux=0\}\times B`$ near $`p`$. In particular the fibres $`f^{-1}(t)`$ with $`t`$ close to $`0`$ have singular points near $`p`$.  ∎
+Here $`-\varphi(z,t)`$ is the critical value of $`\Phi`$ for fixed $`(z,t)`$, so it is zero for $`t=0`$. Suppose $`\varphi\neq 0`$ and write $`\varphi=t^kc(z)+O(t^{k+1})`$ with $`k\ge 1`$ and $`c\neq 0`$. The restriction $`\mathcal{V}`$ of $`\mathcal{X}`$ to $`D_k`$ is given near $`p`$ by $`ux=t^kc(z)`$. Since $`\mathcal{V}`$ and its restriction to $`D_{k-1}`$ are locally trivial, $`\tau(\mathcal{V})=0`$ by Proposition 3.1(iii). On the other hand, $`\tau(\mathcal{V})`$ is given near $`p`$ by $`c`$, which is not zero. This contradiction shows $`\varphi=0`$, so $`\mathcal{X}=\{ux=0\}\times B`$ near $`p`$. In particular the fibres $`f^{-1}(t)`$ with $`t`$ close to $`0`$ have singular points near $`p`$.  ∎
 
 So a family over a disc with central fibre $`V_Y`$ and smooth general fibre restricts to a deformation over some $`D_k`$ that is not locally trivial. This proves Theorem 1.2. ∎
 
@@ -298,7 +298,7 @@ A=J(C)/\pi^*J(E).
 
 This is an abelian surface. Fix $`p_0\in C`$ and let $`j:C\to A`$ be the map that sends $`p`$ to the class of $`p-p_0`$. Recall that $`H^0(C,K^m)`$ is the space of forms of degree $`m`$ in $`x,y,z`$ for $`m\le 3`$.
 
-**Proposition 8.1.**
+**Proposition 8.1.**  Let $`C`$, $`A`$ and $`j`$ be as above.
 
 **(i)** The $`1`$-forms on $`C`$ that come from $`A`$ are those given by the linear forms in $`y`$ and $`z`$.
 
@@ -342,19 +342,21 @@ H^0(S,\Omega^1_S\otimes\omega_S)=H^0(K^2)\otimes H^0(K)\ \oplus\ H^0(K)\otimes H
 
 which is spanned by the maps $`\psi`$ from Proposition 6.2 and their mirror images under exchanging the two factors. All of them vanish on $`\partial(\iota\,\tau(e))`$, so $`\partial(\iota\,\tau(e))=0`$ for $`g=2`$. This agrees with Schoen's theorem that $`V`$ is smoothable in genus $`2`$.
 
-**Remark 9.2 (The condition can hold).**  The splitting in Theorem 1.2(iii) does occur. Suppose $`K_Y`$ is trivial and $`C`$ is a component of the fixed locus of an involution of $`Y`$. Then $`T_Y|_C`$ is the direct sum of the two eigenbundles, which are $`T_C`$ and a copy of $`N_{C/Y}`$, so the sequence splits. An example is the double cover $`Y`$ of the projective plane branched along a smooth sextic, where $`Y`$ is a K3 surface and $`C`$ is the ramification curve, of genus $`10`$. For this pair my obstruction vanishes, and Theorem 1.2 says nothing about smoothability. In particular Corollary 1.3 cannot be extended to all curves on K3 surfaces by this argument.
+**Remark 9.2 (A smoothable case in every genus).**  Theorem 1.2 is not empty for $`g\ge 3`$. Let $`S=C\times C`$ and blow up $`\Delta\times\{0\}`$ in $`S\times B`$, where $`B`$ is a disc. The fibres over $`t\ne 0`$ are isomorphic to $`S`$, and the fibre over $`0`$ is $`Y\cup_C S`$, where $`Y=\mathbb{P}(T_C\oplus\mathcal{O}_C)`$ is the exceptional divisor and $`C\subset Y`$ is the section with normal bundle $`N_{\Delta/S}^{-1}=K_C`$. So $`Y\cup_C(C\times C)`$ is smoothable. The three conditions hold: $`K_Y|_C`$ is trivial by adjunction, and the differential of the ruling $`Y\to C`$ gives a map $`T_Y|_C\to T_C`$ that splits the normal bundle sequence.
 
-**Remark 9.3 (First order).**  Let $`Y=A`$ and $`g\ge 3`$. For $`k=1`$, Theorem 1.1(a) says that the generator of $`H^0(T^1_V)=\mathbb{C}`$ does not lift to $`\mathrm{Ext}^1(\Omega_V,\mathcal{O}_V)`$. Equivalently, its image under the map $`H^0(T^1_V)\to H^2(V,\Theta_V)`$, where $`\Theta_V`$ is the sheaf of derivations of $`\mathcal{O}_V`$, is not zero. So $`V`$ is a $`d`$-semistable surface whose smoothing is already obstructed at first order.
+**Remark 9.3 (The condition on K3 surfaces).**  The splitting in Theorem 1.2(iii) also occurs on K3 surfaces. Suppose $`K_Y`$ is trivial and $`C`$ is a component of the fixed locus of an involution of $`Y`$. Then $`T_Y|_C`$ is the direct sum of the two eigenbundles, which are $`T_C`$ and a copy of $`N_{C/Y}`$, so the sequence splits. An example is the double cover $`Y`$ of the projective plane branched along a smooth sextic, where $`Y`$ is a K3 surface and $`C`$ is the ramification curve, of genus $`10`$. For this pair my obstruction vanishes, and Theorem 1.2 says nothing about smoothability. In particular Corollary 1.3 cannot be extended to all curves on K3 surfaces by this argument.
 
-**Remark 9.4 (Larger bases).**  Theorem 1.1 also covers proper flat families $`\mathcal{X}\to B`$ over a reduced irreducible base of any dimension. The set of points of $`B`$ with singular fibre is a closed analytic subset. Let $`0\in B`$ be a point with fibre $`V`$. If some fibres near $`0`$ were smooth, there would be a holomorphic disc through $`0`$ whose other points have smooth fibres, and this is excluded by Theorem 1.1(b).
+**Remark 9.4 (First order).**  Let $`Y=A`$ and $`g\ge 3`$. For $`k=1`$, Theorem 1.1(a) says that the generator of $`H^0(T^1_V)=\mathbb{C}`$ does not lift to $`\mathrm{Ext}^1(\Omega_V,\mathcal{O}_V)`$. Equivalently, its image under the map $`H^0(T^1_V)\to H^2(V,\Theta_V)`$, where $`\Theta_V`$ is the sheaf of derivations of $`\mathcal{O}_V`$, is not zero. So $`V`$ is a $`d`$-semistable surface whose smoothing is already obstructed at first order.
 
-**Remark 9.5 (Examples).**  Pairs $`(A,C)`$ with $`g\ge 3`$ exist for every $`g`$: on a general abelian surface with a polarisation $`L`$ of type $`(1,g-1)`$, the general member of $`|L|`$ is a smooth connected curve of genus $`g`$; see [2] and [3, Ch. 10]. For $`g=3`$ these are the bielliptic genus $`3`$ curves studied by Barth [2]; the curves of Section 8 are of this kind.
+**Remark 9.5 (Larger bases).**  Theorem 1.1 also covers proper flat families $`\mathcal{X}\to B`$ over a reduced irreducible base of any dimension. The set of points of $`B`$ with singular fibre is a closed analytic subset. Let $`0\in B`$ be a point with fibre $`V`$. If some fibres near $`0`$ were smooth, there would be a holomorphic disc through $`0`$ whose other points have smooth fibres, and this is excluded by Theorem 1.1(b).
 
-**Remark 9.6 (The surfaces in genus $`3`$).**  In [4, Remark 2.7] the authors describe the interesting properties that a smoothing of $`V`$ would have for $`g=3`$. Theorem 1.1 shows that no such surface can be obtained by smoothing $`V`$. It does not say that surfaces with these properties do not exist.
+**Remark 9.6 (Examples).**  Pairs $`(A,C)`$ with $`g\ge 3`$ exist for every $`g`$: on a general abelian surface with a polarisation $`L`$ of type $`(1,g-1)`$, the general member of $`|L|`$ is a smooth connected curve of genus $`g`$; see [2] and [3, Ch. 10]. For $`g=3`$ these are the bielliptic genus $`3`$ curves studied by Barth [2]; the curves of Section 8 are of this kind.
 
-**Question 9.7.**  Can the surfaces envisaged in [4, Remark 2.7] for $`g=3`$ be obtained from a different degeneration?
+**Remark 9.7 (The surfaces in genus $`3`$).**  In [4, Remark 2.7] the authors describe the interesting properties that a smoothing of $`V`$ would have for $`g=3`$. Theorem 1.1 shows that no such surface can be obtained by smoothing $`V`$. It does not say that surfaces with these properties do not exist.
 
-**Question 9.8.**  Is $`Y\cup_C(C\times C)`$ smoothable for the double plane of Remark 9.2?
+**Question 9.8.**  Can the surfaces envisaged in [4, Remark 2.7] for $`g=3`$ be obtained from a different degeneration?
+
+**Question 9.9.**  Is $`Y\cup_C(C\times C)`$ smoothable for the double plane of Remark 9.3?
 
 ## References
 

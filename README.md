@@ -10,6 +10,8 @@ Let $`A`$ be an abelian surface, $`C\subset A`$ a smooth curve of genus $`g`$, a
 2. every holomorphic 1-form on $`C`$ lifts to a section of $`\Omega^1_Y|_C`$;
 3. for $`g\ge 3`$, the normal bundle sequence $`0\to T_C\to T_Y|_C\to N_{C/Y}\to 0`$ splits.
 
+Smoothable examples that satisfy all three conditions exist for every $`g\ge 2`$ (Remark 9.2).
+
 **K3 surfaces.** If $`H`$ is an ample line bundle on a projective K3 surface $`Y`$, then $`Y\cup_C(C\times C)`$ is not smoothable for any smooth $`C\in|mH|`$ with $`m`$ large enough. This argument does not cover every curve on a K3 surface: the splitting in 3 does occur for some of them, and there the question stays open here.
 
 **Idea.** If a deformation looks like $`ux=t^k`$ along the double curve, then $`u=t^k/x`$ on $`C\times C`$. This gives a class in $`H^1(T_S(\Delta))`$, where $`S=C\times C`$, whose polar part is the extension class $`e`$ of $`0\to T_C\to T_A|_C\to K_C\to 0`$. Such a class can exist only if $`e\cdot F\cdot G=0`$ for all $`F\in H^0(K_C^2)`$ and $`G\in H^0(K_C)`$. This forces every holomorphic 1-form on $`C`$ to come from $`A`$. But $`A`$ has only two independent 1-forms, and $`C`$ has $`g\ge 3`$.
