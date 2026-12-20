@@ -32,7 +32,6 @@ Smoothable examples that satisfy all three conditions exist for every $`g\ge 2`$
 | Written proof | complete |
 | Lean | 🟡 **partial**: the algebra and the homological argument are verified; the complex geometry is assumed as listed hypotheses |
 | Independent expert review | none yet |
-| Earlier solutions | none found in a limited literature search, which for the general form was only brief; no priority is claimed |
 
 ## Reproduce
 
