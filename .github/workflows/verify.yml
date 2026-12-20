@@ -1,0 +1,24 @@
+name: verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 verify/verify_polar.py
+      - run: python3 verify/verify_genus.py
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+      - name: No sorry, only standard axioms
+        working-directory: lean
+        run: |
+          ! grep -rnE "\bsorry\b|\badmit\b|native_decide" SchoenSmoothability
+          lake env lean Audit.lean | tee audit.txt
+          ! grep -E "sorryAx|ofReduceBool" audit.txt
